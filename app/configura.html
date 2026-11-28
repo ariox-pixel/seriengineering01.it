@@ -38,6 +38,8 @@ label.ok input{width:22px;height:22px;min-height:0;accent-color:#2FD07A}
 .nota{font-size:14px;color:#8C9DC2}
 .esito{min-height:20px;font-size:14px;color:#2FD07A;margin:4px 0 0}
 pre{max-height:180px;overflow:auto;margin:10px 0 0;padding:12px;border-radius:12px;background:#0B1530;color:#9FB2DA;font-size:12px;white-space:pre-wrap}
+.aggiorna{margin:16px 0 4px;padding:14px 16px;border-radius:16px;background:rgba(255,198,46,.1);border:1px solid rgba(255,198,46,.3);color:#FFDF85;font-size:15px;line-height:1.5}
+.aggiorna b{color:#FFE9A8}
 footer{margin-top:26px;text-align:center;font-size:14px;color:#5E6F94}
 </style>
 </head>
@@ -49,6 +51,8 @@ footer{margin-top:26px;text-align:center;font-size:14px;color:#5E6F94}
   </header>
 
   <p class="intro">Apri questa pagina sul telefono dove sei già entrato in Firebase. Ogni pulsante <b>Apri</b> ti porta nel punto giusto della console: fai il passo, torna qui e spunta <b>Fatto</b>.</p>
+
+  <div class="aggiorna"><b>Hai già fatto tutti i passi?</b> Con la versione 3.0 delle app le regole sono cambiate: scrivi la tua email al passo 2 e rifai solo il <b>passo 4</b>.</div>
 
   <div class="progetto">Progetto <input id="pid" value="seri-energia" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="ID progetto Firebase"></div>
 
@@ -161,6 +165,17 @@ footer{margin-top:26px;text-align:center;font-size:14px;color:#5E6F94}
     "    match /comunicazioni/{id} {",
     "      allow read: if isAdmin() || clienteAttivo();",
     "      allow write: if isAdmin();",
+    "    }",
+    "",
+    "    // Gestionale: schede, interventi e storico allarmi. Solo l'amministratore.",
+    "    match /crm/{uid} {",
+    "      allow read, write: if isAdmin();",
+    "    }",
+    "    match /interventi/{id} {",
+    "      allow read, write: if isAdmin();",
+    "    }",
+    "    match /allarmi/{id} {",
+    "      allow read, write: if isAdmin();",
     "    }",
     "  }",
     "}"
