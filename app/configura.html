@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Collega le app a Firebase · Se.R.I. Engineering</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#050A16">
+<link rel="icon" href="icona.png">
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#EEF3FF;
+  background:radial-gradient(120% 60% at 85% -10%,rgba(255,170,40,.16),transparent 60%),radial-gradient(90% 50% at 0% 0%,rgba(60,120,255,.2),transparent 60%),#050A16}
+main{max-width:520px;margin:0 auto;padding:28px 18px 60px}
+header{display:flex;gap:14px;align-items:center}
+header img{width:52px;height:52px;border-radius:14px}
+h1{font-size:24px;line-height:1.15;margin:0}
+h1 small{display:block;font-size:14px;font-weight:500;color:#8C9DC2;margin-top:4px}
+.intro{color:#A9B7D6;font-size:16px;line-height:1.5;margin:20px 0 6px}
+.progetto{display:flex;align-items:center;gap:10px;margin:12px 0 22px;font-size:14px;color:#8C9DC2}
+.progetto input{flex:1;min-width:0}
+section{position:relative;margin:14px 0;padding:18px 18px 18px 64px;border-radius:20px;background:rgba(20,34,66,.82);border:1px solid rgba(160,190,255,.1)}
+section.fatto{opacity:.55}
+.n{position:absolute;left:16px;top:16px;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#1A1203;background:linear-gradient(135deg,#FFD84D,#FFA51F)}
+section.fatto .n{background:#2FD07A;color:#05210F}
+h2{font-size:18px;margin:4px 0 8px}
+p,li{color:#C9D5F2;font-size:15.5px;line-height:1.55}
+p{margin:0 0 10px}
+ul{margin:0 0 12px;padding-left:20px}
+b{color:#fff}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:52px;margin:6px 0;border-radius:14px;border:0;font:inherit;font-weight:800;font-size:16px;color:#1A1203;text-decoration:none;cursor:pointer;background:linear-gradient(135deg,#FFD84D,#FFA51F)}
+.btn.sec{background:rgba(255,255,255,.08);color:#EEF3FF;border:1px solid rgba(255,255,255,.14)}
+.btn[disabled]{opacity:.4;cursor:not-allowed}
+input{width:100%;min-height:50px;padding:0 14px;border-radius:12px;border:1px solid rgba(160,190,255,.25);background:#0B1530;color:#fff;font-size:16px}
+input:focus,.btn:focus-visible,label.ok:focus-within{outline:2px solid #FFC62E;outline-offset:2px}
+label.ok{display:flex;align-items:center;gap:10px;margin-top:10px;font-size:15px;color:#8C9DC2;cursor:pointer}
+label.ok input{width:22px;height:22px;min-height:0;accent-color:#2FD07A}
+.nota{font-size:14px;color:#8C9DC2}
+.esito{min-height:20px;font-size:14px;color:#2FD07A;margin:4px 0 0}
+pre{max-height:180px;overflow:auto;margin:10px 0 0;padding:12px;border-radius:12px;background:#0B1530;color:#9FB2DA;font-size:12px;white-space:pre-wrap}
+footer{margin-top:26px;text-align:center;font-size:14px;color:#5E6F94}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <img src="icona.png" alt="">
+    <h1>Collega le app a Firebase<small>Se.R.I. Engineering · clienti e gestione</small></h1>
+  </header>
+
+  <p class="intro">Apri questa pagina sul telefono dove sei già entrato in Firebase. Ogni pulsante <b>Apri</b> ti porta nel punto giusto della console: fai il passo, torna qui e spunta <b>Fatto</b>.</p>
+
+  <div class="progetto">Progetto <input id="pid" value="seri-energia" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="ID progetto Firebase"></div>
+
+  <section data-passo="1">
+    <div class="n">1</div>
+    <h2>Attiva l'accesso con email</h2>
+    <ul>
+      <li>Se vedi il pulsante <b>Inizia</b>, toccalo.</li>
+      <li>Tocca <b>Email/password</b>, accendi il primo interruttore <b>Abilita</b> e tocca <b>Salva</b>.</li>
+    </ul>
+    <a class="btn" target="_blank" rel="noopener" data-link="authentication/providers">Apri Authentication</a>
+    <label class="ok"><input type="checkbox"> Fatto</label>
+  </section>
+
+  <section data-passo="2">
+    <div class="n">2</div>
+    <h2>Crea il tuo accesso da amministratore</h2>
+    <ul>
+      <li>Tocca <b>Aggiungi utente</b>.</li>
+      <li>Scrivi la tua email e una password di almeno 6 caratteri, poi tocca <b>Aggiungi utente</b>.</li>
+    </ul>
+    <p class="nota">Con questa email e questa password entrerai nell'app Se.R.I. Gestione.</p>
+    <a class="btn" target="_blank" rel="noopener" data-link="authentication/users">Apri Utenti</a>
+    <p style="margin:14px 0 6px">Scrivi qui la stessa email, serve al passo 4:</p>
+    <input id="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="la-tua-email@gmail.com">
+    <label class="ok"><input type="checkbox"> Fatto</label>
+  </section>
+
+  <section data-passo="3">
+    <div class="n">3</div>
+    <h2>Crea il database</h2>
+    <ul>
+      <li>Tocca <b>Crea database</b>. Se ti chiede l'edizione, scegli <b>Standard</b>.</li>
+      <li>Lascia l'ID <b>(default)</b>. Come posizione scegli <b>europe-west8 (Milan)</b> e tocca <b>Avanti</b>.</li>
+      <li>Scegli <b>Avvia in modalità produzione</b> e tocca <b>Crea</b>. Aspetta un minuto che finisca.</li>
+    </ul>
+    <a class="btn" target="_blank" rel="noopener" data-link="firestore">Apri Firestore</a>
+    <label class="ok"><input type="checkbox"> Fatto</label>
+  </section>
+
+  <section data-passo="4">
+    <div class="n">4</div>
+    <h2>Incolla le regole di sicurezza</h2>
+    <p>Le regole fanno sì che ogni cliente veda solo i suoi dati e che solo tu possa gestire tutto.</p>
+    <button class="btn" id="copia" type="button" disabled>Copia le regole</button>
+    <p class="esito" id="esito" role="status">Scrivi prima la tua email al passo 2.</p>
+    <a class="btn sec" target="_blank" rel="noopener" data-link="firestore/databases/-default-/rules">Apri Regole</a>
+    <ul>
+      <li>Tieni premuto dentro il riquadro delle regole, tocca <b>Seleziona tutto</b>, poi tieni premuto di nuovo e tocca <b>Incolla</b>.</li>
+      <li>Tocca <b>Pubblica</b>.</li>
+    </ul>
+    <p class="nota">Se non riesci a selezionare tutto, cancella il testo vecchio tenendo premuto il tasto ⌫ della tastiera, poi incolla.</p>
+    <pre id="regole" aria-label="Regole da incollare"></pre>
+    <label class="ok"><input type="checkbox"> Fatto</label>
+  </section>
+
+  <section data-passo="5">
+    <div class="n">5</div>
+    <h2>Mandami la chiave</h2>
+    <p>Nella pagina che si apre, in <b>Generali</b>, trovi <b>ID progetto</b> e <b>Chiave API web</b>. Fai uno screenshot dove si leggono tutti e due e mandalo in chat.</p>
+    <p class="nota">Se accanto a Chiave API web non c'è niente: scorri fino a <b>Le tue app</b>, tocca l'icona <b>&lt;/&gt;</b>, scrivi un nome qualsiasi (per esempio seri), tocca <b>Registra app</b> e manda lo screenshot del codice che compare.</p>
+    <a class="btn" target="_blank" rel="noopener" data-link="settings/general">Apri Impostazioni progetto</a>
+    <label class="ok"><input type="checkbox"> Fatto</label>
+  </section>
+
+  <footer>Dopo lo screenshot collego io le app: si aggiornano da sole, senza reinstallarle.</footer>
+</main>
+
+<script>
+(function () {
+  var REGOLE = [
+    "rules_version = '2';",
+    "// Regole di sicurezza per le app Se.R.I. Engineering (clienti e gestione).",
+    "service cloud.firestore {",
+    "  match /databases/{database}/documents {",
+    "",
+    "    function isAdmin() {",
+    "      return request.auth != null && request.auth.token.email in [",
+    "        'ADMIN_EMAIL'",
+    "      ];",
+    "    }",
+    "    function isCliente(uid) {",
+    "      return request.auth != null && request.auth.uid == uid;",
+    "    }",
+    "    function clienteAttivo() {",
+    "      return request.auth != null",
+    "        && exists(/databases/$(database)/documents/clienti/$(request.auth.uid))",
+    "        && get(/databases/$(database)/documents/clienti/$(request.auth.uid)).data.attivo == true;",
+    "    }",
+    "",
+    "    // Scheda cliente: la vede solo il cliente stesso (se attivo) e l'amministratore.",
+    "    match /clienti/{uid} {",
+    "      allow read: if isAdmin() || (isCliente(uid) && resource.data.attivo == true);",
+    "      allow write: if isAdmin();",
+    "    }",
+    "",
+    "    // Richieste di assistenza: il cliente crea e legge solo le sue.",
+    "    match /richieste/{id} {",
+    "      allow read: if isAdmin() || (request.auth != null && resource.data.uid == request.auth.uid);",
+    "      allow create: if clienteAttivo()",
+    "        && request.resource.data.uid == request.auth.uid",
+    "        && request.resource.data.stato == 'nuova'",
+    "        && request.resource.data.messaggio is string",
+    "        && request.resource.data.messaggio.size() < 2000;",
+    "      allow update, delete: if isAdmin();",
+    "    }",
+    "",
+    "    // Comunicazioni: le leggono i clienti attivi, le scrive solo l'amministratore.",
+    "    match /comunicazioni/{id} {",
+    "      allow read: if isAdmin() || clienteAttivo();",
+    "      allow write: if isAdmin();",
+    "    }",
+    "  }",
+    "}"
+  ].join("\n");
+
+  var $ = function (s) { return document.querySelector(s); };
+  var pid = $("#pid"), email = $("#email"), copia = $("#copia"), esito = $("#esito"), pre = $("#regole");
+
+  function leggi(k) { try { return localStorage.getItem("seri-setup-" + k); } catch (e) { return null; } }
+  function scrivi(k, v) { try { localStorage.setItem("seri-setup-" + k, v); } catch (e) {} }
+
+  function emailValida() { return /^[^\s@'"]+@[^\s@'"]+\.[^\s@'"]+$/.test(email.value.trim()); }
+  function testoRegole() { return REGOLE.replace("ADMIN_EMAIL", email.value.trim().toLowerCase()); }
+
+  function aggiornaLink() {
+    var id = pid.value.trim() || "seri-energia";
+    document.querySelectorAll("[data-link]").forEach(function (a) {
+      a.href = "https://console.firebase.google.com/project/" + encodeURIComponent(id) + "/" + a.getAttribute("data-link");
+    });
+  }
+  function aggiornaRegole() {
+    var ok = emailValida();
+    copia.disabled = !ok;
+    pre.textContent = ok ? testoRegole() : REGOLE;
+    esito.textContent = ok ? "" : "Scrivi prima la tua email al passo 2.";
+  }
+
+  copia.addEventListener("click", function () {
+    var t = testoRegole();
+    function fatto() { esito.textContent = "Regole copiate. Ora tocca Apri Regole e incollale."; }
+    function ripiego() {
+      var ta = document.createElement("textarea");
+      ta.value = t; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); fatto(); } catch (e) { esito.textContent = "Copia non riuscita: tieni premuto sul testo qui sotto e copialo."; }
+      document.body.removeChild(ta);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(fatto, ripiego); else ripiego();
+  });
+
+  pid.value = leggi("pid") || pid.value;
+  email.value = leggi("email") || "";
+  pid.addEventListener("input", function () { scrivi("pid", pid.value.trim()); aggiornaLink(); });
+  email.addEventListener("input", function () { scrivi("email", email.value.trim()); aggiornaRegole(); });
+
+  document.querySelectorAll("section[data-passo]").forEach(function (s) {
+    var n = s.getAttribute("data-passo"), cb = s.querySelector("label.ok input");
+    cb.checked = leggi("passo" + n) === "1";
+    s.classList.toggle("fatto", cb.checked);
+    cb.addEventListener("change", function () { scrivi("passo" + n, cb.checked ? "1" : "0"); s.classList.toggle("fatto", cb.checked); });
+  });
+
+  aggiornaLink();
+  aggiornaRegole();
+})();
+</script>
+</body>
+</html>
