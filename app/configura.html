@@ -95,8 +95,9 @@ footer{margin-top:26px;text-align:center;font-size:14px;color:#5E6F94}
     <p>Le regole fanno sì che ogni cliente veda solo i suoi dati e che solo tu possa gestire tutto.</p>
     <button class="btn" id="copia" type="button" disabled>Copia le regole</button>
     <p class="esito" id="esito" role="status">Scrivi prima la tua email al passo 2.</p>
-    <a class="btn sec" target="_blank" rel="noopener" data-link="firestore/databases/-default-/rules">Apri Regole</a>
+    <a class="btn sec" target="_blank" rel="noopener" data-link="firestore">Apri Firestore</a>
     <ul>
+      <li>In alto tocca la scheda <b>Regole</b>. Se invece vedi <b>Crea database</b>, il passo 3 non è finito: fallo prima.</li>
       <li>Tieni premuto dentro il riquadro delle regole, tocca <b>Seleziona tutto</b>, poi tieni premuto di nuovo e tocca <b>Incolla</b>.</li>
       <li>Tocca <b>Pubblica</b>.</li>
     </ul>
@@ -189,7 +190,7 @@ footer{margin-top:26px;text-align:center;font-size:14px;color:#5E6F94}
 
   copia.addEventListener("click", function () {
     var t = testoRegole();
-    function fatto() { esito.textContent = "Regole copiate. Ora tocca Apri Regole e incollale."; }
+    function fatto() { esito.textContent = "Regole copiate. Ora tocca Apri Firestore e incollale nella scheda Regole."; }
     function ripiego() {
       var ta = document.createElement("textarea");
       ta.value = t; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.opacity = "0";
